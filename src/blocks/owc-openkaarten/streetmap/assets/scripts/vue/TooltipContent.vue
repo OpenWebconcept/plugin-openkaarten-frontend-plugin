@@ -68,12 +68,15 @@ defineProps({
 				v-else-if="item.layout === 'button' && item.button_url"
 				:href="item.button_url"
 				:class="`${classPrefix}__button`"
+				:target="item.button_new_tab ? '_blank' : null"
+				:rel="item.button_new_tab ? 'noopener noreferrer' : null"
 			>
 				<svg aria-hidden="true" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg">
 					<path d="M10.243 4.41a.833.833 0 0 1 1.178 0l5 5a.833.833 0 0 1 0 1.18l-5 5a.833.833 0 0 1-1.178-1.18l3.577-3.577H4.165a.833.833 0 0 1 0-1.667h9.655L10.243 5.59a.833.833 0 0 1 0-1.178Z" fill="#fff"/>
 				</svg>
 				{{ item.button_text }}
 				<span class="sr-only">over {{ title }}</span>
+				<span v-if="item.button_new_tab" class="sr-only">(opent in nieuw tabblad)</span>
 			</a>
 		</template>
 	</template>
