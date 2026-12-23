@@ -54,6 +54,10 @@ const emit = defineEmits(['onChange']);
 	position: relative;
 	padding-left: 30px; // 20px checkbox + 2px border + 8px gap
 	margin-bottom: 16px;
+	min-width: 0;
+	overflow-wrap: break-word;
+	hyphens: auto;
+	hyphenate-limit-chars: 15;
 	cursor: pointer;
 	-webkit-user-select: none;
 	-moz-user-select: none;
