@@ -22,6 +22,10 @@
         "filters_open" : {
             "type" : "boolean",
             "default" : true
+        },
+        "fill_opacity" : {
+            "type" : "number",
+            "default" : 20
         }
     },
     "style" : [

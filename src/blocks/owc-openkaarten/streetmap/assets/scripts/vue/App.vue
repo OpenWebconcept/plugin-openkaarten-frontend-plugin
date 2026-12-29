@@ -29,6 +29,10 @@ const props = defineProps({
     type: String,
     default: 'true',
   },
+  fillOpacity: {
+    type: String,
+    default: '20',
+  },
 });
 
 const error = ref(null);
@@ -253,6 +257,7 @@ onMounted(() => {
           :tileLayerUri="tileLayerUri"
           :primaryColor="primaryColor"
           :filtersOpen="filtersOpen"
+          :fillOpacity="fillOpacity"
           @toggleView="toggleViewAndFocus"
           @datasetChange="handleDatasetChange"
       />

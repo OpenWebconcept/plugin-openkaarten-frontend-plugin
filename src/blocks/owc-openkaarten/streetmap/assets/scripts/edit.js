@@ -1,5 +1,5 @@
 import { BlockControls, InspectorControls } from "@wordpress/block-editor";
-import { SelectControl, __experimentalInputControl as InputControl, Notice, PanelBody, ToggleControl } from "@wordpress/components";
+import { SelectControl, __experimentalInputControl as InputControl, Notice, PanelBody, RangeControl, ToggleControl } from "@wordpress/components";
 import { useMemo, useState, useEffect } from "@wordpress/element";
 import { __ } from "@wordpress/i18n";
 
@@ -128,6 +128,17 @@ export default function Edit({ attributes, setAttributes }) {
                             : __('Filters are closed when the map loads.', 'openkaarten-frontend-plugin')}
                         checked={attributes.filters_open}
                         onChange={(filters_open) => setAttributes({ filters_open })}
+                    />
+                </PanelBody>
+                <PanelBody title={__('Area settings', 'openkaarten-frontend-plugin')}>
+                    <RangeControl
+                        label={__('Fill opacity (%)', 'openkaarten-frontend-plugin')}
+                        help={__('Opacity of the fill color of areas on the map.', 'openkaarten-frontend-plugin')}
+                        value={attributes.fill_opacity}
+                        onChange={(fill_opacity) => setAttributes({ fill_opacity })}
+                        min={0}
+                        max={100}
+                        step={5}
                     />
                 </PanelBody>
             </InspectorControls>
