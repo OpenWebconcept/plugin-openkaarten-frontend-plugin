@@ -54,6 +54,7 @@ echo wp_kses_post(
 			'data-dataset-ids'    => esc_attr( wp_json_encode( $attributes['selected_datasets'] ) ?: '' ),
 			'data-tile-layer-uri' => esc_attr( $attributes['tile_layer_uri'] ),
 			'data-filters-open'   => esc_attr( ( $attributes['filters_open'] ?? true ) ? 'true' : 'false' ),
+			'data-fill-opacity'   => esc_attr( $attributes['fill_opacity'] ?? 20 ),
 		]
 	)
 );

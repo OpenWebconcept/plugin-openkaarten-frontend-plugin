@@ -45,6 +45,11 @@ const props = defineProps({
 		type: String,
 		default: 'true',
 	},
+	// Percentage, 0-100.
+	fillOpacity: {
+		type: String,
+		default: '20',
+	},
 });
 
 const tooltipCard = ref(null);
@@ -159,7 +164,7 @@ const createLayer = async (feature, dataset, count = 1) => {
         return {
           color: color,
           fillColor: color,
-          fillOpacity: 0.2,
+          fillOpacity: Number(props.fillOpacity) / 100,
           weight: 2
         };
       }
